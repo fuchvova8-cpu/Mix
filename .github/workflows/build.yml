@@ -35,7 +35,11 @@ jobs:
       - name: Find source APK
         id: src
         run: |
-          APK=$(ls apk/*.apk | head -n 1)
+          APK=$(find . -name '*.apk' -not -path './build/*' -not -path './work/*' | head -n 1)
+          if [ -z "$APK" ]; then
+            echo "::error::APK not found in the repository. Upload MiXplorer_6.71.15_Silver_armeabi-v7a.apk to the apk/ folder (or the repo root) and run again."
+            exit 1
+          fi
           echo "apk=$APK" >> "$GITHUB_OUTPUT"
           echo "Source: $APK"
 
